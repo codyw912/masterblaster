@@ -14,6 +14,10 @@
         pkgs = import nixpkgs { inherit system; };
       in
       {
+        packages.default = pkgs.callPackage ./nix/package.nix {
+          rev = self.shortRev or self.dirtyShortRev or "dirty";
+        };
+
         devShells.default = pkgs.mkShell {
           buildInputs = [
             pkgs.qemu
